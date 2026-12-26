@@ -345,6 +345,8 @@ Controle fino:
 <Section tone="night" texture="noise" />
 <Button texture={false}>Salvar</Button>
 <div data-texture="strong">…</div>    // cartazes, capas, CTAs
+<html data-texture="balanced">         // uma camada por vez: seções coloridas com textura, cards e campos lisos
+<div data-texture="on">…</div>        // volta à textura normal dentro de um bloco
 <html data-texture="off">              // desliga em tudo (ex.: telas de dados densas)
 ```
 

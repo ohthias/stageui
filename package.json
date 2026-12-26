@@ -1,6 +1,6 @@
 {
   "name": "@robostage/stageui",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Stage UI: a biblioteca de componentes do RoboStage para Next.js, Tailwind 4 e daisyUI 5.",
   "license": "MIT",
   "author": "Matheus Gabriel",

@@ -2,6 +2,15 @@
 
 Antes da 1.0, uma mudança que quebra sobe o número do meio.
 
+## 0.12.0
+
+### Texturas
+- Novo `<html data-texture="balanced">`: uma camada de textura por vez. Seções coloridas continuam com papel
+  e grão; cards, botões, campos e áreas de leitura ficam lisos. A prop `texture`, quando passada em `Section`
+  ou `Card`, continua valendo.
+- Novo `data-texture="on"`, que devolve a textura normal a um bloco.
+- Sem `data-texture`, nada muda.
+
 ## 0.11.0
 
 ### Texturas
