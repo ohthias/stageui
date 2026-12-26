@@ -5,7 +5,7 @@ import { Bolt, Button, Card, Field, FlipNumber, Flower, Gear, Input, Magnetic, M
 
 const EFFECTS: [RevealEffect, string][] = [["drop", "Cair"], ["pop", "Pular"], ["slide-left", "Deslizar"], ["fade-up", "Subir"], ["blur", "Focar"]];
 
-const tile = "stage-texture relative min-w-0 overflow-hidden rounded-tl-3xl rounded-br-3xl p-6 sm:p-8";
+const tile = "relative min-w-0 overflow-hidden rounded-tl-3xl rounded-br-3xl p-6 sm:p-8";
 
 export function MotionLab() {
   const reduced = useReducedMotion();

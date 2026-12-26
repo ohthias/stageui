@@ -17,7 +17,7 @@ export default function Page() {
             <Gear size={120} tone="primary" motion="spin" className="hidden sm:block" />
           </div>
         </Section>
-        <Section texture="paper" innerClassName="pt-28"><div className="mx-auto max-w-6xl"><Search /></div></Section>
+        <Section innerClassName="pt-28"><div className="mx-auto max-w-6xl"><Search /></div></Section>
       </main>
       <SiteFooter />
     </>

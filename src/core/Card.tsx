@@ -37,6 +37,7 @@ export function Card({
   return (
     <div
       {...rest}
+      data-stage-surface={texture && texture !== "none" ? "" : undefined}
       className={cn(
         "relative",
         textureClass[texture ?? (tone === "paper" ? "paper" : "both")],

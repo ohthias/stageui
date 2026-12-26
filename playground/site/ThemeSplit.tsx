@@ -8,7 +8,7 @@ export function ThemeSplit() {
   return (
     <section id="temas" aria-label="Temas" className="grid lg:grid-cols-2">
       {THEMES.map(([theme, name], i) => (
-        <div key={theme} data-theme={theme} className="stage-paper min-w-0 bg-base-200 px-5 py-20 text-base-content sm:px-10 lg:py-28">
+        <div key={theme} data-theme={theme} className="min-w-0 bg-base-200 px-5 py-20 text-base-content sm:px-10 lg:py-28">
           <div className={`mx-auto max-w-md ${i ? "lg:ml-6" : "lg:mr-6"}`}>
             <h2 className="stage-display text-6xl sm:text-8xl">{name}</h2>
             <p className="mt-4 text-lg text-base-content/75">{i ? "O papel vira cartolina preta." : "A mesma tinta do site do RoboStage."}</p>

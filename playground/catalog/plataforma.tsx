@@ -33,7 +33,7 @@ function Rubric() {
 }
 function Season() {
   const [s, setS] = useState("a");
-  return <div className="grid gap-5 sm:grid-cols-2"><SeasonCard name="Fundo do mar" year="2025" image="/media/mesa.webp" selected={s === "a"} onSelect={() => setS("a")} /><SeasonCard name="Cidade viva" year="2026" tone="accent" selected={s === "b"} onSelect={() => setS("b")} /></div>;
+  return <div className="grid gap-5 sm:grid-cols-2"><SeasonCard name="Fundo do mar" year="2025" selected={s === "a"} onSelect={() => setS("a")} /><SeasonCard name="Cidade viva" year="2026" tone="accent" selected={s === "b"} onSelect={() => setS("b")} /></div>;
 }
 
 const demos: Record<DemoKey<"plataforma">, Demo> = {

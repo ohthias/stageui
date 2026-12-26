@@ -4,6 +4,7 @@ import { MousePointer2, Play, Redo2, Route, Save, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { Button, ChecklistCard, DashboardBanner, DataTable, EventCard, GoalCard, IconButton, KeyValue, LiveScoreboard, MatchCard, MatchTimer, MissionScorer, NewsCard, Panel, PropertyRow, QuoteCard, RankingTable, ScoreBar, Segmented, StageImage, Tabs, TaskCard, ToolButton, ToolInput, ToolScope, Toolbar, ToolbarDivider, ToolbarSpacer, confetti, scoreTask, useToast, type Mission, type TaskValue } from "@robostage/stageui";
 import { MISSION, RANKING, RUNS } from "../catalog/shared";
+import { PHOTOS } from "./photos";
 
 const SECOND: Mission = { id: "M07", name: "Ponte móvel", mission: "A ponte está abaixada?", type: ["switch"], points: 20, "sub-mission": [{ submission: "Quantos carros passaram?", type: ["range", 0, 3], points: 10 }] };
 const total = (m: Mission, v: TaskValue[]) => scoreTask(m, v[0]) + (m["sub-mission"] ?? []).reduce((s, t, i) => s + scoreTask(t, v[i + 1]), 0);
@@ -71,7 +72,7 @@ function Portal() {
       <div className="grid items-start gap-6 md:grid-cols-3">
         <EventCard event={{ title: "Etapa regional", date: new Date(2027, 7, 14), location: "Campinas, SP", modality: "FLL", teams: 32, status: "open" }} />
         <QuoteCard quote="Treino bom é o que dá para repetir." author="Bit" role="Mascote" tone="accent" />
-        <StageImage src="/media/mesa.webp" alt="Ilustração de uma mesa de competição vista de cima" frame="polaroid" tape tilt={2} ratio="4/3" caption="Mesa de treino" />
+        <StageImage src={PHOTOS.equipe.src} alt={PHOTOS.equipe.alt} frame="polaroid" tape tilt={2} ratio="4/3" caption={PHOTOS.equipe.caption} />
       </div>
     </div>
   );
@@ -95,7 +96,7 @@ function Editor() {
       </Toolbar>
       <div className="grid gap-4 p-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="min-w-0 space-y-4">
-          <StageImage src="/media/mesa.webp" alt="Ilustração da mesa com a rota do robô" effect="none" ratio="16/9" />
+          <StageImage src={PHOTOS.mesa.src} alt={PHOTOS.mesa.alt} effect="none" ratio="16/9" />
           <DataTable rows={RUNS} rowKey={(r) => r.id} selectedKey={sel} onRowClick={(r) => setSel(r.id)} columns={[{ key: "saida", header: "Saída", sortValue: (r) => r.saida }, { key: "tempo", header: "Tempo (s)", align: "right", sortValue: (r) => r.tempo }, { key: "pontos", header: "Pontos", align: "right", sortValue: (r) => r.pontos }]} />
         </div>
         <Panel title={run.saida}>
@@ -130,7 +131,7 @@ export function Applications() {
       <div className="no-scrollbar -mx-6 mt-8 overflow-x-auto px-6 pb-3">
         <Tabs className="w-max" label="Aplicação" value={tab} onChange={setTab} tabs={APPS.map(({ value, label }) => ({ value, label }))} />
       </div>
-      <div className="stage-paper stage-ink-strong stage-shadow-lg mt-4 rounded-tl-[2.5rem] rounded-br-[2.5rem] bg-base-200 p-4 sm:p-8">
+      <div className="stage-ink-strong stage-shadow-lg mt-4 rounded-tl-[2.5rem] rounded-br-[2.5rem] bg-base-200 p-4 sm:p-8">
         <div key={tab} className="site-swap"><El /></div>
       </div>
     </>

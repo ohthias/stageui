@@ -35,7 +35,7 @@ export function Search() {
             <ul className="flex flex-wrap content-start gap-2">
               {g.hits.map((h) => (
                 <li key={h.name}>
-                  <Link href={`/componentes/${g.id}#${h.anchor}`} className="stage-noise block rounded-tl-lg rounded-br-lg bg-base-200 px-3 py-2 font-semibold transition-colors hover:bg-primary hover:text-primary-content">{h.name}</Link>
+                  <Link href={`/componentes/${g.id}#${h.anchor}`} className="block rounded-tl-lg rounded-br-lg bg-base-200 px-3 py-2 font-semibold transition-colors hover:bg-primary hover:text-primary-content">{h.name}</Link>
                 </li>
               ))}
             </ul>

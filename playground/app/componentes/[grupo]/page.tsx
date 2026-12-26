@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <TopBar />
-      <Section texture="paper" innerClassName="px-4 pb-24 pt-0 sm:px-6">
+      <Section innerClassName="px-4 pb-24 pt-0 sm:px-6">
         <div className="mx-auto grid max-w-7xl gap-x-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
           <nav aria-label="Grupos de componentes" className="no-scrollbar -mx-4 overflow-x-auto px-4 py-4 lg:sticky lg:top-16 lg:mx-0 lg:max-h-[calc(100svh-4rem)] lg:self-start lg:overflow-y-auto lg:px-0 lg:py-10">
             {groups}

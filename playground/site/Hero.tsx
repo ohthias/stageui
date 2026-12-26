@@ -32,7 +32,7 @@ function Wall() {
           <MatchCard round="Round 2" table="Mesa A" time="14:20" status="live" home={{ team: "Equipe Alfa", score: 285 }} away={{ team: "Mecatrônicos", score: 240 }} />
           <TestCover code="T-014" title="Saída 2 com garra" robot="Bitzinho" runs={18} best={85} />
           <Toast type="success" title="Round salvo" message="285 pontos na mesa A." />
-          <StageImage src="/media/robo.webp" alt="" frame="polaroid" ratio="4/3" caption="Garra nova" priority />
+          <StageImage src="/media/robo.webp" alt="" frame="polaroid" ratio="4/3" caption="Sensor novo" priority />
         </Col>
         <Col speed={90} reverse>
           <MissionScorer mission={MISSION} values={values} onChange={() => {}} className="mr-3" />
@@ -49,7 +49,7 @@ function Wall() {
         <Col speed={100} reverse className="max-xl:hidden">
           <ChecklistCard title="Antes do round" items={[{ id: "1", label: "Bateria cheia", done: true }, { id: "2", label: "Anexos na caixa" }]} />
           <AwardCard icon={<Star />} title="Mesa limpa" description="Round sem penalidade." tone="accent" unlocked />
-          <div className="stage-paper bg-base-100 p-5"><ChunkyProgress value={60} label="Montagem" showValue /></div>
+          <div className="bg-base-100 p-5"><ChunkyProgress value={60} label="Montagem" showValue /></div>
         </Col>
       </div>
     </PauseOffscreen>

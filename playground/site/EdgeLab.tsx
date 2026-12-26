@@ -29,7 +29,7 @@ export function EdgeLab() {
               className="group cursor-pointer overflow-hidden rounded-tl-xl rounded-br-xl bg-white/10 pt-4 text-left transition-colors hover:bg-white/20 focus-visible:outline-3 focus-visible:outline-accent aria-pressed:bg-white/25 aria-pressed:outline-2 aria-pressed:outline-accent"
             >
               <SectionEdge variant={v} color="var(--color-accent)" height={24} />
-              <span className="stage-noise -mt-px block bg-accent px-3 py-2 text-sm font-bold text-[oklch(20%_0.015_60)]">{NAMES[v]}</span>
+              <span className="-mt-px block bg-accent px-3 py-2 text-sm font-bold text-[oklch(20%_0.015_60)]">{NAMES[v]}</span>
             </button>
           ))}
         </div>

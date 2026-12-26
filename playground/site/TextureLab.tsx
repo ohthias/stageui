@@ -24,7 +24,7 @@ export function TextureLab() {
   const [strong, setStrong] = useState(true);
   return (
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
-      <div data-texture={strong ? "strong" : undefined} className="min-w-0">
+      <div data-texture={strong ? "strong" : "on"} className="min-w-0">
         <div key={tex.id + color.id} className={cn("site-swap stage-shadow-lg grid min-h-[22rem] content-end rounded-tl-[3rem] rounded-br-[3rem] p-6 sm:min-h-[32rem] sm:p-10", color.cls, textureClass[tex.id])}>
           <p className="stage-display text-[clamp(3rem,11vw,7rem)]">{tex.name}</p>
           <p className="mt-4 text-lg font-medium">{tex.use}</p>

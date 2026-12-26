@@ -27,7 +27,7 @@ export function useCopy() {
 export function CopyCode({ code, className, wrap }: { code: string; className?: string; wrap?: boolean }) {
   const [copied, copy] = useCopy();
   return (
-    <div className={cn("stage-night stage-noise stage-corner flex min-w-0 items-start gap-2 py-2 pl-4 pr-2", className)}>
+    <div className={cn("stage-night stage-corner flex min-w-0 items-start gap-2 py-2 pl-4 pr-2", className)}>
       <pre tabIndex={0} className={cn("min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13px] leading-6", wrap && "whitespace-pre-wrap break-words")}>
         <code>{code}</code>
       </pre>

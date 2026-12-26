@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ButtonLink, Flower, Marquee, Mascot, Section, Sparkle } from "@robostage/stageui";
+import { ButtonLink, Code, Flower, Marquee, Mascot, Section, Sparkle } from "@robostage/stageui";
 import { GROUPS, TOTAL, countOf } from "../catalog/names";
 import { Applications } from "../site/Applications";
 import { CopyCode } from "../site/CopyCode";
@@ -33,7 +33,7 @@ export default function Page() {
       <main id="conteudo">
         <Hero total={TOTAL} />
 
-        <Section id="codigo" texture="paper" edgeTop="torn" innerClassName="pb-24 pt-20 sm:pt-28">
+        <Section id="codigo" edgeTop="torn" innerClassName="pb-24 pt-20 sm:pt-28">
           <div className="mx-auto max-w-6xl"><TagLab /></div>
         </Section>
 
@@ -49,21 +49,21 @@ export default function Page() {
 
         <EdgeLab />
 
-        <Section id="aplicacoes" texture="paper" innerClassName="pb-28 pt-36">
+        <Section id="aplicacoes" innerClassName="pb-28 pt-36">
           <div className="mx-auto max-w-6xl"><Applications /></div>
         </Section>
 
-        <Section id="animacoes" tone="secondary" edgeTop="brush" edgeBottom="zigzag" innerClassName="py-24">
+        <Section id="animacoes" tone="secondary" texture="none" edgeTop="brush" edgeBottom="zigzag" innerClassName="py-24">
           <div className="mx-auto max-w-6xl"><MotionLab /></div>
         </Section>
 
-        <Section id="capas" texture="paper" innerClassName="pb-28 pt-36">
+        <Section id="capas" innerClassName="pb-28 pt-36">
           <div className="mx-auto max-w-6xl"><CoverLab /></div>
         </Section>
 
         <ThemeSplit />
 
-        <Section id="biblioteca" tone="primary" texture="crumpled" edgeTop="scallop" edgeBottom="torn" innerClassName="py-24">
+        <Section id="biblioteca" tone="primary" texture="both" edgeTop="wave" edgeBottom="torn" innerClassName="py-24">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.5fr]">
             <div>
               <h2 className="stage-display text-4xl sm:text-6xl">{TOTAL} componentes. Todos ao vivo.</h2>
@@ -84,10 +84,10 @@ export default function Page() {
           </div>
         </Section>
 
-        <Section id="instalar" texture="paper" innerClassName="pb-28 pt-36">
+        <Section id="instalar" innerClassName="pb-28 pt-36">
           <div className="mx-auto max-w-6xl">
             <h2 className="stage-display max-w-3xl text-4xl sm:text-6xl">Coloque no seu projeto em três passos.</h2>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-base-content/75">Você precisa de um projeto com Next.js 16 e React 19.</p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-base-content/75">Você precisa de um projeto com Next.js 16 e React 19. Para textura só nos destaques, como neste site, use <Code>{`<html data-texture="balanced">`}</Code>.</p>
             <ol className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
               <li className="min-w-0 space-y-3">
                 <h3 className="text-2xl font-black">Instale os pacotes</h3>

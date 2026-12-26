@@ -50,7 +50,7 @@ export function TagLab() {
       </div>
       <div className="min-w-0">
         <CopyCode code={code} className="rounded-none! rounded-tl-3xl! pl-6 [&_pre]:text-sm sm:[&_pre]:text-[15px]" />
-        <div className="stage-paper stage-ink grid min-h-72 place-items-center rounded-br-3xl bg-base-200 p-6">
+        <div className="stage-ink grid min-h-72 place-items-center rounded-br-3xl bg-base-200 p-6">
           <div key={tab} ref={out} className="site-swap grid w-full place-items-center">{el}</div>
         </div>
         <p className="mt-4 text-base" aria-live="polite">

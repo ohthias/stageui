@@ -73,19 +73,21 @@ export function Section({
   const Bottom = edgeBottom ? EDGES[edgeBottom] : null;
   const hasEdge = !!(Top || Bottom);
   const edgeTex = tex;
+  /** No modo data-texture="balanced", só estas superfícies mantêm papel e grão. */
+  const surface = tex !== "none" && (texture !== undefined || tone !== "muted") ? "" : undefined;
   return (
     <PauseOffscreen as="section" id={id} className={cn("relative scroll-mt-20", hasEdge && "z-10", className)}>
       {Top && (
-        <div className="pointer-events-none absolute inset-x-0 top-px z-20 -translate-y-full">
+        <div data-stage-surface={surface} className="pointer-events-none absolute inset-x-0 top-px z-20 -translate-y-full">
           <Top color={color} direction="up" texture={edgeTex} />
         </div>
       )}
-      <div className={cn(sectionTone[tone], textureClass[tex], hasEdge && tone === "muted" && "border-y-0", "px-6 py-24", innerClassName)}>
+      <div data-stage-surface={surface} className={cn(sectionTone[tone], textureClass[tex], hasEdge && tone === "muted" && "border-y-0", "px-6 py-24", innerClassName)}>
         {tone === "glow" && <AnimatedBackground />}
         {children}
       </div>
       {Bottom && (
-        <div className={cn("pointer-events-none absolute inset-x-0 z-20", edgeTex === "crumpled" ? "inset-y-0" : "bottom-px translate-y-full")}>
+        <div data-stage-surface={surface} className={cn("pointer-events-none absolute inset-x-0 z-20", edgeTex === "crumpled" ? "inset-y-0" : "bottom-px translate-y-full")}>
           <Bottom color={color} direction="down" texture={edgeTex} spanSection={edgeTex === "crumpled"} />
         </div>
       )}

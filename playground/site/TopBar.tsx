@@ -38,7 +38,7 @@ export function TopBar() {
     </li>
   ));
   return (
-    <header data-site-nav className="stage-paper sticky top-0 z-50 border-b border-base-300 bg-base-100">
+    <header data-site-nav className="sticky top-0 z-50 border-b border-base-300 bg-base-100">
       <ScrollProgress />
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
         <Link href="/" className="mr-auto flex shrink-0 items-center gap-2" aria-label="Stage UI, página inicial">
