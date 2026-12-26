@@ -100,7 +100,7 @@ npm run check      # tipos, testes e build
 src/            componentes: core, decor, layout, platform, covers, tool
 styles.css      temas daisyUI, utilitários stage-*, texturas e animações
 textures/       imagem do papel amassado (gerada por scripts/generate-crumpled.py)
-playground/     vitrine em Next.js; não vai para o npm
+playground/     site de apresentação e catálogo em Next.js; não vai para o npm
 tests/          vitest
 dist/           saída do build (não versionada)
 ```
@@ -110,7 +110,10 @@ dist/           saída do build (não versionada)
 - **Imports internos** são relativos e com extensão (`../lib.ts`, `./Tag.tsx`); o build troca por `.js`.
 - **Componente novo:** arquivo na pasta do grupo, export em `src/index.ts` e um exemplo na vitrine.
 - **`"use client"`** só em quem usa estado, efeito ou evento. O resto roda no servidor.
-- As texturas não aparecem no modo leve; a vitrine tem um botão para ligar o completo.
+- O site do `playground/` fica sempre no modo completo, com texturas em qualquer aparelho. Nos apps, o `PERF_BOOT_SCRIPT` continua
+  desligando as texturas em aparelhos fracos.
+- **Catálogo do site:** componente novo entra em `playground/catalog/names.ts` e ganha uma demonstração no arquivo do grupo.
+  `tests/playground-catalog.test.ts` falha se algum ficar de fora.
 
 ### Testar num app antes de publicar
 
