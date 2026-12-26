@@ -6,9 +6,49 @@
   themes: "lightScheme" --default, "darkScheme";
 }
 
-/* A vitrine lê o código-fonte, não o dist/. */
+/* O site lê o código-fonte da biblioteca, não o dist/. */
 @source "../../src";
+@source "../site";
+@source "../catalog";
 
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) {
+    scroll-behavior: auto;
+  }
+}
 body {
   @apply bg-base-100 font-sans text-base-content antialiased;
+  overflow-x: clip;
+}
+
+/* Parede de componentes do hero: duas cópias da coluna, sobe metade. */
+@keyframes site-wall {
+  to { transform: translateY(-50%); }
+}
+.site-wall-col {
+  animation: site-wall var(--wall-speed, 60s) linear infinite;
+}
+.site-wall-col[data-reverse] {
+  animation-direction: reverse;
+}
+[data-paused] .site-wall-col {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .site-wall-col {
+    animation: none;
+  }
+}
+
+/* Troca de textura e de borda nos laboratórios. */
+@keyframes site-swap {
+  from { opacity: 0; transform: scale(1.02); }
+}
+.site-swap {
+  animation: site-swap 0.35s var(--ease-out) both;
 }
