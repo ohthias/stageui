@@ -1,0 +1,90 @@
+{
+  "name": "@robostage/stageui",
+  "version": "0.11.0",
+  "description": "Stage UI: a biblioteca de componentes do RoboStage para Next.js, Tailwind 4 e daisyUI 5.",
+  "license": "MIT",
+  "author": "Matheus Gabriel",
+  "homepage": "https://github.com/RoboStage/stageui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RoboStage/stageui.git"
+  },
+  "bugs": "https://github.com/RoboStage/stageui/issues",
+  "keywords": [
+    "robostage",
+    "stage-ui",
+    "react",
+    "nextjs",
+    "tailwindcss",
+    "daisyui",
+    "design-system"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "styles.css",
+    "textures",
+    "scripts/migrate-imports.mjs",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "next dev playground",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "playground:build": "next build playground",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "tailwind-merge": "^3.7.0"
+  },
+  "peerDependencies": {
+    "daisyui": "^5.5.0",
+    "framer-motion": ">=12.23.0 <15",
+    "lucide-react": ">=0.539.0 <1",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "daisyui": "^5.8.1",
+    "framer-motion": "^12.23.12",
+    "lucide-react": "^0.539.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^4.0.18"
+  }
+}

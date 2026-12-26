@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "../../styles.css";
+@plugin "@tailwindcss/typography";
+
+@plugin "daisyui" {
+  themes: "lightScheme" --default, "darkScheme";
+}
+
+/* A vitrine lê o código-fonte, não o dist/. */
+@source "../../src";
+
+body {
+  @apply bg-base-100 font-sans text-base-content antialiased;
+}

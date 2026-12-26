@@ -1,0 +1,27 @@
+name: Publicar no npm
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # release no GitHub
+  id-token: write # trusted publishing do npm (sem token guardado)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # npm 11.5.1+, exigido pelo trusted publishing
+          registry-url: https://registry.npmjs.org
+      - name: Tag confere com a versão do pacote
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm run check
+      - run: npm publish
+      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
